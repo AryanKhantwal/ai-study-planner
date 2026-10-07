@@ -1,7 +1,7 @@
 // One small wrapper around fetch(): adds the login token, parses JSON and
 // turns failures into readable errors.
 
-const BASE = import.meta.env.VITE_API_URL || "";
+const BASE = import.meta.env.VITE_API_URL || "https://ai-study-planner-c1vk.onrender.com";
 const TOKEN_KEY = "asp_token";
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
