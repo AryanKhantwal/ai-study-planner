@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    @apply bg-ink-950 text-mist-100 font-body antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99, 102, 241, 0.12), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(139, 92, 246, 0.10), transparent);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-mist-100;
+  }
+
+  /* visible keyboard focus, always */
+  :focus-visible {
+    outline: 2px solid #818CF8;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgba(99, 102, 241, 0.35);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #252F48;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #374158;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Card surface used across dashboard, subjects, tasks etc. */
+  .surface {
+    @apply bg-ink-800/80 border border-ink-600/60 rounded-xl2 shadow-card backdrop-blur-sm;
+  }
+
+  .surface-hover {
+    @apply transition-all duration-200 hover:border-signal-500/50 hover:shadow-glow hover:-translate-y-0.5;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-signal-gradient text-white font-medium
+    px-4 py-2.5 text-sm shadow-glow transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]
+    disabled:opacity-50 disabled:pointer-events-none disabled:hover:scale-100;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ink-700 border border-ink-500 text-mist-100
+    font-medium px-4 py-2.5 text-sm transition-colors duration-150 hover:bg-ink-600 hover:border-ink-500
+    disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg text-mist-300 font-medium
+    px-3 py-2 text-sm transition-colors duration-150 hover:bg-ink-700 hover:text-mist-100;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-bad-500/15 border border-bad-500/40 text-bad-400
+    font-medium px-4 py-2.5 text-sm transition-colors duration-150 hover:bg-bad-500/25;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg bg-ink-900 border border-ink-600 text-mist-100 placeholder-mist-700
+    px-3.5 py-2.5 text-sm outline-none transition-colors duration-150 focus:border-signal-500;
+  }
+
+  .label-field {
+    @apply block text-xs font-medium text-mist-500 mb-1.5 uppercase tracking-wide;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+}
