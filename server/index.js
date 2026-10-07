@@ -44,7 +44,7 @@ app.use(
 
 // Only needed if the frontend is hosted on a different domain than this server.
 if (process.env.CLIENT_ORIGIN) {
-  app.use(cors({ origin: process.env.CLIENT_ORIGIN.split(",").map((o) => o.trim()) }));
+app.use(cors({ origin: "https://ai-study-planner-chi-umber.vercel.app".split(",").map((o) => o.trim()) }));
 }
 
 app.use(express.json({ limit: "200kb" }));
