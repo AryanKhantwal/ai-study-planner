@@ -45,7 +45,7 @@ app.use(
 app.use(cors({
     origin: [
         "https://ai-study-planner-chi-umber.vercel.app",
-        "http://localhost:5174"
+        "http://localhost:5173"
     ]
 }));
 
