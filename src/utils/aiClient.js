@@ -1,4 +1,4 @@
-import { getToken } from "./api";
+import { getToken, api } from "./api";
 
 function normalizeHistory(history) {
   return history
@@ -12,9 +12,7 @@ function normalizeHistory(history) {
 
 export async function getAIStatus() {
   try {
-    const response = await fetch("/api/health");
-    if (!response.ok) throw new Error("Health check failed");
-    return await response.json();
+    return await api("/api/health", { auth: false });
   } catch {
     return { ok: false, aiConfigured: false, model: null };
   }
