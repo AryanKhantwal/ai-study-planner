@@ -42,7 +42,12 @@ app.use(
 );
 
 // Allow the Vercel frontend to communicate with the Render backend.
-app.use(cors({ origin: "https://ai-study-planner-chi-umber.vercel.app" }));
+app.use(cors({
+    origin: [
+        "https://ai-study-planner-chi-umber.vercel.app",
+        "http://localhost:5174"
+    ]
+}));
 
 app.use(express.json({ limit: "200kb" }));
 
