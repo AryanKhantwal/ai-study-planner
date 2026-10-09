@@ -20,34 +20,27 @@ export async function getAIStatus() {
 
 export async function getAIResponse({ question, subject, history = [], action = "normal explanation" }) {
   let response;
-
-  try {
-    response = await fetch("/api/tutor", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${getToken()}` },
-      body: JSON.stringify({
-        question,
-        subject,
-        action,
-        history: normalizeHistory(history),
-      }),
-    });
-  } catch {
-    const error = new Error("Could not connect to the AI server. Make sure you started the app with npm run dev.");
-    error.code = "AI_SERVER_OFFLINE";
-    throw error;
+  
+try {
+  data = await api("/api/tutor", {
+    method: "POST",
+    body: JSON.stringify({
+      question,
+      subject,
+      action,
+      history: normalizeHistory(history),
+    }),
+  });
+} catch (err) {
+  if (err.status === 401) {
+    window.dispatchEvent(new CustomEvent("asp:unauthorized"));
   }
+  const error = new Error(err.message || "The AI tutor could not answer right now.");
+  error.code = err.code || "AI_REQUEST_FAILED";
+  throw error;
+}
 
-  const data = await response.json().catch(() => ({}));
-
-  if (response.status === 401) window.dispatchEvent(new CustomEvent("asp:unauthorized"));
-
-  if (!response.ok) {
-    const error = new Error(data.error || "The AI tutor could not answer right now.");
-    error.code = data.code || "AI_REQUEST_FAILED";
-    throw error;
-  }
-
+return data;
   return data;
 }
 
