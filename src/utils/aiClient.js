@@ -20,17 +20,17 @@ export async function getAIStatus() {
 
 export async function getAIResponse({ question, subject, history = [], action = "normal explanation" }) {
   let response;
-  
+
 try {
   data = await api("/api/tutor", {
-    method: "POST",
-    body: JSON.stringify({
-      question,
-      subject,
-      action,
-      history: normalizeHistory(history),
-    }),
-  });
+  method: "POST",
+  body: {
+    question,
+    subject,
+    action,
+    history: normalizeHistory(history),
+  },
+});
 } catch (err) {
   if (err.status === 401) {
     window.dispatchEvent(new CustomEvent("asp:unauthorized"));
