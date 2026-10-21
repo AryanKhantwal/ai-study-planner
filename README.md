@@ -1,70 +1,124 @@
-# AI Study Planner
+# 📚 StudyAI: AI Study Planner
+ 
+A full-stack study planner that helps students organise subjects, tasks, exams and revision notes in one place, and uses AI to generate a daily study plan, answer doubts and create quizzes.
+ 
+**🔗 Live demo:** https://ai-study-planner-chi-umber.vercel.app
 
-A full-stack MERN study app: plan subjects and tasks, run focus sessions, track streaks and analytics, keep notes, count down to exams, and ask an AI tutor (Google Gemini) for help or a practice quiz.
+## ✨ Features
+ 
+| Module | What it does |
+| --- | --- |
+| **Dashboard** | Today's study plan, pending/completed counts, study streak, upcoming sessions and quick actions |
+| **AI Planner** | Generates a daily plan from your pending tasks, priorities and deadlines, and updates itself as deadlines get closer |
+| **Subjects** | Add, edit and delete subjects with priority and per-subject task progress |
+| **Tasks** | Full CRUD with priority, difficulty, duration and due date; filter by status and subject; overdue / due-in-N-days badges |
+| **Focus Mode** | Pomodoro-style focus timer with session history |
+| **AI Tutor** | Ask a doubt and get an explanation from the AI assistant |
+| **AI Quiz** | Generate multiple-choice quizzes from your subjects and notes |
+| **Exams** | Exam countdowns (turn red when an exam is a week away), upcoming and past exams |
+| **Calendar** | Month view of task deadlines and exams, with a day-wise detail panel |
+| **Notes** | Revision notes per subject, which you can also quiz yourself on |
+| **Analytics** | Daily study time (last 7 days), task-completion chart, subject-wise progress |
+| **Activities** | Streaks and activity history |
+| **Settings** | Profile and preferences |
+ 
+Dark-mode UI, fully responsive layout.
+ 
+---
+ 
+## 🛠️ Tech Stack
+ 
+- **Frontend:** Html, Css,JavaScript,React, Vite, Tailwind CSS
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB Atlas with Mongoose
+- **AI:** Gemini Ai Api for planning, tutoring and quiz generation
+- **Authentication** JWT Auth
+- **Deployment:** Vercel,Render
 
-## Tech stack
-
-| Layer | Tools |
-|---|---|
-| Frontend | React 19, Vite, React Router, Tailwind CSS, Recharts, Lucide icons |
-| Backend | Node.js, Express 5, Mongoose |
-| Database | MongoDB Atlas |
-| Auth & security | JWT, bcrypt password hashing, Helmet, rate limiting |
-| AI | Google Gemini API (called only from the server, so the key stays private) |
-
-## Features
-
-- Sign up / log in with JWT; every user only sees their own data
-- Subjects with difficulty, colour and weekly study-hour goals
-- Tasks with deadlines, priority and estimated time
-- AI Smart Planner that orders tasks by deadline, priority and difficulty
-- Focus timer with session history
-- Daily streaks and an analytics dashboard
-- Exams with countdowns, notes per subject, and a calendar of deadlines and exams
-- AI tutor chat and AI quiz generator (from a topic or from your own notes)
-- Export your data (JSON/CSV), change password, delete account
-
-## Run it locally
-
-1. Install: `npm install`
-2. Copy `.env.example` to `.env` and fill in:
-   - `MONGODB_URI` from MongoDB Atlas (include a database name, e.g. `/studyplanner`)
-   - `JWT_SECRET`: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`
-   - `GEMINI_API_KEY` from https://aistudio.google.com/apikey
-3. Start frontend and backend together: `npm run dev`
-4. Open http://localhost:5173
-
-Never commit `.env`.
-
-## Project structure
-
+ 
+---
+ 
+## 🚀 Getting Started
+ 
+### Prerequisites
+ 
+- Node.js 18+
+- A MongoDB Atlas connection string
+- An API key for the AI provider you use
+### 1. Clone the repository
+ 
+```bash
+git https://github.com/AryanKhantwal
+cd https://github.com/AryanKhantwal/ai-study-planner
 ```
-server/
-  index.js          Express app, AI tutor + quiz routes, static hosting
-  config/db.js      MongoDB connection
-  models/           Mongoose schemas (User, Subject, Task, FocusSession, Exam, Note, ...)
-  routes/auth.js    signup, login, profile, change password, delete account
-  routes/data.js    REST routes for all user data
-  middleware/       JWT check, error handler
-src/
-  pages/            Dashboard, Subjects, Tasks, Planner, Focus, Exams, Calendar, Notes, Quiz, ...
-  context/          AuthContext (login state)
-  utils/api.js      fetch wrapper that adds the token
-  utils/storage.js  data layer: in-memory cache that syncs every change to the API
+ 
+### 2. Install dependencies
+ 
+```bash
+# frontend
+npm install
+ 
+# backend (if it lives in a separate folder)
+cd server && npm install
 ```
-
-## Deploy (one service on Render)
-
-The Express server also serves the built frontend, so one Render web service runs everything.
-
+ 
+### 3. Set up environment variables
+ 
+Create a `.env` file (see `.env.example`):
+ 
+```env
+# Backend
+PORT=5000
+MONGODB_URI=your_mongodb_atlas_connection_string
+AI_API_KEY=your_ai_provider_key
+ 
+# Frontend
+VITE_API_URL=http://localhost:5000
+```
+ 
+### 4. Run the app
+ 
+```bash
+# backend
+npm run server
+ 
+# frontend
+npm run dev
+```
+ 
+The app runs at `http://localhost:5173`.
+ 
+---
+ 
+## ☁️ Deployment
+ 
+The frontend is deployed on **Vercel**:
+ 
 1. Push the project to GitHub.
-2. In MongoDB Atlas, under Network Access, allow access from anywhere (`0.0.0.0/0`) so Render can connect.
-3. On Render create a **Web Service** from the repo:
-   - Build command: `npm install --include=dev && npm run build`
-   - Start command: `npm start`
-4. Add environment variables: `MONGODB_URI`, `JWT_SECRET`, `GEMINI_API_KEY`, `GEMINI_MODEL`.
-5. Open the `onrender.com` URL. Free instances sleep when idle, so the first load can take about a minute.
-
-## Screenshots
-
-Add screenshots of the dashboard, planner and analytics here.
+2. Import the repo in Vercel and set the framework preset to **Vite**.
+3. Add the environment variables above in the Vercel project settings.
+4. Deploy.
+---
+ 
+## 🗺️ Roadmap
+ 
+- [ ] JWT authentication (register / login)
+- [ ] Export data as PDF / CSV
+- [ ] Weekly goals
+- [ ] Email / push reminders for exams and deadlines
+- [ ] Mobile-first layout polish
+---
+ 
+## 👤 Author
+ 
+**Aryan Kumar**
+BCA student, Swami Rama Himalayan University, Uttarakhand
+Focus: Full Stack / MERN Stack development
+ 
+- GitHub: https://github.com/AryanKhantwal
+- LinkedIn: [Profile](https://www.linkedin.com/in/aryan-khantwal-0698813ab/)
+---
+ 
+## 📄 License
+ 
+This project is licensed under the MIT License.
